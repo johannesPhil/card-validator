@@ -25,8 +25,6 @@ Rails.application.configure do
     config.action_controller.perform_caching = false
   end
 
-  config.hotwire_livereload.listen_paths << Rails.root.join("app/assets/builds")
-
   # Change to :null_store to avoid any caching.
   config.cache_store = :memory_store
 

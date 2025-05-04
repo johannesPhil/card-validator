@@ -1,0 +1,5 @@
+<div id="card_number_result" class="grid gap-2 text-white text-lg text-center">
+  <span> <%= card_number %></span>
+
+  <span> <%= @valid.nil? ? '' : (@valid ? 'Valid Card Number ✅' : 'Invalid Card Number ❌') %></span>
+</div>

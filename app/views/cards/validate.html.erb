@@ -1,7 +1,29 @@
 <div class="max-w-3xl p-6 rounded-lg flex items-center justify-center">
-  <div class="bg-black p-6 md:p-12 rounded-xl text-white grid gap-6 ">
-    <h1 class="text-2xl md:text-3xl font-semibold">Do more with Premium</h1>
-    <span class="text-gray-400">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Recusandae, dicta dolores! Itaque iusto maiores expedita ipsa commodi vitae quis officiis beatae tempore cupiditate, id sequi ullam, dolores qui molestias fuga!?</span>
-  </div>
+  <div class="bg-gray-800 p-6 md:p-12 rounded-xl text-gray-600 grid gap-12 ">
+    <div class="grid gap-6">
+      <h1 class="text-2xl md:text-3xl font-semibold text-white">Is This a Real Card?</h1>
+      <span class="text-gray-400">Probably not. But this app will at least tell you if it looks right.</span>
+    </div>
 
+    <div class="p-12 relative max-w-2xl h-[300px] rounded-xl overflow-hidden bg-gradient-to-br from-white/5 to-white/10 shadow-md grid content-center">
+      <div class="absolute top-4 left-6 w-20 h-20 bg-white/10 rounded-full blur-xs"></div>
+      <div class="absolute top-16 right-10 w-12 h-12 bg-white/10 rounded-full blur-xs"></div>
+      <div class="absolute bottom-8 left-10 w-16 h-16 bg-white/10 rounded-full blur-md"></div>
+      <div class="absolute bottom-4 right-6 w-10 h-10 bg-white/10 rounded-full blur-md"></div>
+      <div class="absolute top-1/2 left-1/2 w-24 h-24 bg-white/10 rounded-full blur-2xl -translate-x-1/2 -translate-y-1/2"></div>
+
+      <div class="grid gap-2">
+        <div class="flex gap-2 items-center">
+          <%= image_tag "chip.png", class: "w-14 rounded-lg grayscale" %>
+          <%= form_with url: cards_validate_path, method: :get, class: "w-full h-12 space-y-4 z-50", data: {controller: "form", turbo_stream: true } do %>
+
+            <%= text_field_tag :card_number, @card_number || "", placeholder: "Card Number: 1234 5678 9012 3456", class: "w-full h-full block w-full px-3 border border-gray-300 rounded-md text-white  appearance-none", data: { action: "input->form#submit" }  %>
+          <% end %>
+        </div>
+
+        <%= render partial:'card_number', locals:{card_number:@card_number} %>
+      </div>
+    </div>
+  </div>
+</div>
 </div>
